@@ -274,6 +274,7 @@ main { position: relative; z-index: 1; }
   inset: 0;
   overflow: hidden;
   background: #14090c;
+  z-index: 0;
 }
 #movie {
   width: 100%;
@@ -287,9 +288,9 @@ main { position: relative; z-index: 1; }
 }
 .caption {
   position: absolute; left: 0; right: 0; bottom: 52px;
-  z-index: 2;
+  z-index: 5;
   padding: 1.2rem 1.6rem;
-  background: linear-gradient(transparent, rgba(20,8,10,0.72));
+  background: linear-gradient(transparent, rgba(20,8,10,0.78));
   color: #fff;
   pointer-events: none;
 }
@@ -305,10 +306,10 @@ main { position: relative; z-index: 1; }
 .play-big.hide { display: none; }
 .controls {
   position: absolute; left: 0; right: 0; bottom: 0;
-  z-index: 3;
+  z-index: 6;
   display: flex; align-items: center; gap: 0.8rem;
   padding: 0.7rem 1rem; color: #fff;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0,0,0,0.4);
 }
 .controls button {
   background: none; border: 0; color: #fff; cursor: pointer; font-size: 1rem;
@@ -792,18 +793,23 @@ footer { text-align: center; padding: 2rem; padding-bottom: max(2rem, env(safe-a
   height: 100%;
   aspect-ratio: auto;
   min-height: 0;
+  z-index: 0;
 }
 .player:fullscreen .caption,
 .player:-webkit-full-screen .caption {
   position: absolute;
-  left: 0; right: 0; bottom: 52px;
+  left: 0; right: 0;
+  bottom: 64px;
+  z-index: 5;
   padding: 1.2rem 1.6rem;
-  background: linear-gradient(transparent, rgba(20,8,10,0.72));
+  background: linear-gradient(transparent, rgba(20,8,10,0.82));
+  color: #fff;
 }
 .player:fullscreen .controls,
 .player:-webkit-full-screen .controls {
   position: absolute;
   left: 0; right: 0; bottom: 0;
+  z-index: 6;
   padding: 0.7rem 1rem;
   background: rgba(0,0,0,0.45);
 }
