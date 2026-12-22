@@ -200,7 +200,7 @@ main { position: relative; z-index: 1; }
   position: absolute; inset: 0;
   background:
     linear-gradient(90deg, rgba(247,239,230,0.92), rgba(247,239,230,0.35)),
-    url("../assets/scene-hero.jpg") center/cover;
+    url("scene-hero.jpg") center/cover;
   filter: saturate(1.05);
 }
 .hero-grid {
@@ -662,7 +662,7 @@ main { position: relative; z-index: 1; }
 }
 .finale-bg {
   position: absolute; inset: 0;
-  background: linear-gradient(rgba(30,12,18,0.45), rgba(30,12,18,0.55)), url("../assets/scene-finale.jpg") center/cover;
+  background: linear-gradient(rgba(30,12,18,0.45), rgba(30,12,18,0.55)), url("scene-finale.jpg") center/cover;
 }
 .finale-copy { position: relative; }
 .finale h2 { font-size: clamp(3rem, 8vw, 6rem); }
