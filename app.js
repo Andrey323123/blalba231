@@ -226,7 +226,6 @@ if (fsBtn) fsBtn.addEventListener("click", toggleFullscreen);
 document.addEventListener("fullscreenchange", updateFsUi);
 document.addEventListener("webkitfullscreenchange", updateFsUi);
 
-/* скрываем кнопку, если браузер не умеет fullscreen для блоков */
 if (fsBtn && !(playerEl.requestFullscreen || playerEl.webkitRequestFullscreen)) {
   fsBtn.style.display = "none";
 }
