@@ -13,7 +13,6 @@ const scenes = [
 
 const DURATION = 48;
 
-/* картинки грузим по одной; каждая сразу перерисовывает кадр */
 function loadImages(list) {
   return Promise.all(list.map((s) => new Promise((res) => {
     const img = new Image();
@@ -113,7 +112,6 @@ function drawFrame(time) {
 
   const img = scene.img;
 
-  /* если картинка ещё не загрузилась или сломалась — рисуем заглушку, а не чёрный экран */
   if (!img || !img.width) {
     ctx.fillStyle = "#2b1a1e";
     ctx.fillRect(0, 0, w, h);
@@ -197,6 +195,40 @@ addEventListener("resize", sizeMovie);
 if (window.visualViewport) visualViewport.addEventListener("resize", sizeMovie);
 if (window.ResizeObserver) {
   new ResizeObserver(sizeMovie).observe(stage);
+}
+
+/* ---------- fullscreen ---------- */
+const playerEl = $("#player");
+const fsBtn = $("#fsBtn");
+
+function fsElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+async function toggleFullscreen() {
+  try {
+    if (!fsElement()) {
+      if (playerEl.requestFullscreen) await playerEl.requestFullscreen();
+      else if (playerEl.webkitRequestFullscreen) playerEl.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  } catch (e) { /* ignore */ }
+}
+
+function updateFsUi() {
+  if (fsBtn) fsBtn.textContent = fsElement() ? "⤢" : "⛶";
+  sizeMovie();
+}
+
+if (fsBtn) fsBtn.addEventListener("click", toggleFullscreen);
+document.addEventListener("fullscreenchange", updateFsUi);
+document.addEventListener("webkitfullscreenchange", updateFsUi);
+
+/* скрываем кнопку, если браузер не умеет fullscreen для блоков */
+if (fsBtn && !(playerEl.requestFullscreen || playerEl.webkitRequestFullscreen)) {
+  fsBtn.style.display = "none";
 }
 
 /* ---------- particles ---------- */
