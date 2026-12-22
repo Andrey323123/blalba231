@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7efe6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>С днём рождения, Карина</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <p class="script glow">Для самой особенной</p>
+      <h1 class="loader-name">Карина</h1>
+      <div class="loader-heart">♥</div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="gate" id="gate">
+    <div class="envelope" id="envelope">
+      <div class="env-flap"></div>
+      <div class="env-body">
+        <p class="script">Письмо для</p>
+        <strong>Карины</strong>
+        <span>нажми, чтобы открыть</span>
+      </div>
+      <div class="env-seal">♥</div>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="logo script" href="#hero">К.</a>
+    <nav id="menu">
+      <a href="#hero">Главная</a>
+      <a href="#film">Фильм</a>
+      <a href="#letter">Письмо</a>
+      <a href="#present">Подарок</a>
+      <a href="#cake">Торт</a>
+      <a href="#gallery">Моменты</a>
+      <a href="#balloons">Шарики</a>
+      <a href="#stars">Желания</a>
+      <a href="#finale">Финал</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="music-btn" id="musicBtn" type="button" aria-label="Музыка">♪</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid">
+        <div class="hero-photo tilt">
+          <img src="assets/karina-portrait.jpg" alt="Карина" />
+          <div class="photo-frame"></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">22 декабря · самый светлый день</p>
+          <h1>
+            <span class="script">С днём рождения,</span>
+            <strong>Карина</strong>
+          </h1>
+          <p class="lead">
+            Карина, желаю тебе сиять ярче солнца, чаще улыбаться
+            и чувствовать себя любимой и особенной.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#film">Смотреть фильм</a>
+            <a class="btn ghost" href="#cake">Задуть свечи</a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint">листай вниз</div>
+    </section>
+
+    <section class="film-section" id="film">
+      <div class="section-head">
+        <p class="eyebrow">premiere</p>
+        <h2 class="script">Короткий фильм для тебя</h2>
+        <p>Нажми play — это кино из света, цветов и твоего дня.</p>
+      </div>
+      <div class="player" id="player">
+        <div class="stage" id="stage">
+          <canvas id="movie" width="1280" height="720"></canvas>
+          <div class="grain"></div>
+          <button class="play-big" id="playBig" type="button" aria-label="Смотреть">▶</button>
+        </div>
+        <div class="caption" id="caption">
+          <small id="capKicker">сцена 01</small>
+          <h3 id="capTitle">Для Карины</h3>
+          <p id="capText">Сегодня мир чуть ярче — потому что у тебя день рождения.</p>
+        </div>
+        <div class="controls">
+          <button id="playBtn" type="button" aria-label="Play">▶</button>
+          <div class="bar" id="seek"><i id="progress"></i></div>
+          <span id="time">0:00 / 0:48</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <div class="letter-card">
+        <img class="letter-art" src="assets/karina-card.jpg" alt="Открытка для Карины" />
+        <div class="letter-text">
+          <p class="script">Дорогая Карина</p>
+          <h2>Письмо, которое хочется перечитывать</h2>
+          <p>
+            Пусть каждый день приносит маленькие радости и большие поводы для гордости.
+            Ты этого достойна.
+          </p>
+          <p class="wish-line">Пусть всё загаданное сбудется.</p>
+          <p>
+            Пусть в комнате всегда пахнет цветами, в чашке будет пенка-сердечко,
+            а вокруг — люди, которые видят тебя настоящей. Светлую, смелую, нежную.
+          </p>
+          <p class="sign script">С днём рождения, Карина</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gift-section" id="present">
+      <div class="section-head">
+        <p class="eyebrow">только для тебя</p>
+        <h2 class="script">Секретный подарок</h2>
+        <p>Нажми на коробку — крышка слетит, а внутри будет слово.</p>
+      </div>
+      <button class="gift" id="gift" type="button" aria-label="Открыть подарок">
+        <span class="gift-lid"></span>
+        <span class="gift-box"></span>
+        <span class="gift-ribbon-v"></span>
+        <span class="gift-ribbon-h"></span>
+        <span class="gift-bow"></span>
+      </button>
+      <div class="gift-note" id="giftNote">
+        <p class="script">Карина</p>
+        <h3>Ты и есть главный подарок этого дня</h3>
+        <p class="oracle-line" id="oracleText">Сияй так, чтобы даже зима стала тёплой.</p>
+        <button class="btn ghost" id="oracleBtn" type="button">Ещё одно тёплое слово</button>
+      </div>
+    </section>
+
+    <section class="cake-section" id="cake">
+      <div class="section-head">
+        <p class="eyebrow">загадай желание</p>
+        <h2 class="script">Семь свечей</h2>
+        <p>Кликни по каждой свече. Можно ещё задуть — кнопка ниже включит микрофон.</p>
+      </div>
+      <div class="cake-stage">
+        <img src="assets/scene-cake.jpg" alt="Торт" />
+        <div class="candles" id="candles"></div>
+      </div>
+      <p class="cake-status" id="cakeStatus">Осталось свечей: 7</p>
+      <div class="hero-actions" style="justify-content:center;margin-top:1rem">
+        <button class="btn ghost" id="micBtn" type="button">Задуть в микрофон</button>
+      </div>
+      <div class="wish-reveal" id="wishReveal">
+        <h3 class="script">Желание принято</h3>
+        <p>Вселенная уже записывает. А мы просто рядом и держим за тебя кулачки.</p>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="section-head">
+        <p class="eyebrow">альбом</p>
+        <h2 class="script">Моменты этого дня</h2>
+      </div>
+      <div class="polaroids">
+        <figure class="polaroid r1" data-full="assets/karina-portrait.jpg">
+          <img src="assets/karina-portrait.jpg" alt="Карина" />
+          <figcaption>сиять ярче солнца</figcaption>
+        </figure>
+        <figure class="polaroid r2" data-full="assets/flowers.jpg">
+          <img src="assets/flowers.jpg" alt="Пионы" />
+          <figcaption>ты — как эти цветы</figcaption>
+        </figure>
+        <figure class="polaroid r3" data-full="assets/gift.jpg">
+          <img src="assets/gift.jpg" alt="Подарок" />
+          <figcaption>тебе можно всё</figcaption>
+        </figure>
+        <figure class="polaroid r4" data-full="assets/scene-lights.jpg">
+          <img src="assets/scene-lights.jpg" alt="Огоньки" />
+          <figcaption>вечера с огоньками</figcaption>
+        </figure>
+        <figure class="polaroid r5" data-full="assets/scene-hero.jpg">
+          <img src="assets/scene-hero.jpg" alt="Праздник" />
+          <figcaption>праздник вокруг тебя</figcaption>
+        </figure>
+        <figure class="polaroid r6" data-full="assets/scene-finale.jpg">
+          <img src="assets/scene-finale.jpg" alt="Салют" />
+          <figcaption>и пусть сбудется</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="balloon-section" id="balloons">
+      <div class="section-head">
+        <p class="eyebrow">лопни пальцем</p>
+        <h2 class="script">Шарики с секретом</h2>
+        <p>Нажми на шарик — внутри комплимент. На телефоне ещё можно тряхнуть экран: будет салют.</p>
+      </div>
+      <div class="balloon-sky" id="balloonSky"></div>
+      <p class="sky-msg" id="balloonMsg">Выбери любой — все они про тебя.</p>
+    </section>
+
+    <section class="reasons" id="stars">
+      <div class="section-head">
+        <p class="eyebrow">потому что</p>
+        <h2 class="script">Почему этот день большой</h2>
+      </div>
+      <div class="reason-grid">
+        <article><span>01</span><h3>Ты светишься</h3><p>Даже когда молчишь — комната становится теплее.</p></article>
+        <article><span>02</span><h3>Ты смелая</h3><p>Идёшь своей дорогой и всё равно остаёшься мягкой.</p></article>
+        <article><span>03</span><h3>Ты настоящая</h3><p>Без масок. С характером. С добрым сердцем.</p></article>
+        <article><span>04</span><h3>Ты вдохновляешь</h3><p>Хочется становиться лучше рядом с тобой.</p></article>
+        <article><span>05</span><h3>Ты умеешь любить</h3><p>Глубоко, честно, по-своему красиво.</p></article>
+        <article><span>06</span><h3>Ты достойна чуда</h3><p>Не когда-нибудь. Именно сегодня. И каждый день после.</p></article>
+      </div>
+    </section>
+
+    <section class="wishes-rain" id="wishes">
+      <div class="section-head">
+        <p class="eyebrow">нажми на звёзды</p>
+        <h2 class="script">Небесная карта желаний</h2>
+      </div>
+      <div class="sky" id="sky"></div>
+      <p class="sky-msg" id="skyMsg">Выбери звезду — она расскажет желание.</p>
+    </section>
+
+    <section class="finale" id="finale">
+      <div class="finale-bg"></div>
+      <div class="finale-copy">
+        <p class="eyebrow">the end · и новое начало</p>
+        <h2 class="script">С днём рождения, Карина</h2>
+        <p class="big">Пусть всё загаданное сбудется.</p>
+        <p>Ты этого достойна. Сегодня, завтра и всегда.</p>
+        <button class="btn" id="fireBtn" type="button">Салют ещё раз</button>
+        <p class="shake-hint">или просто тряхни телефон</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lbClose" type="button" aria-label="Закрыть">×</button>
+    <img id="lbImg" alt="" />
+    <p id="lbCap"></p>
+  </div>
+
+  <footer>
+    <p class="script">Для Карины · с теплом</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
